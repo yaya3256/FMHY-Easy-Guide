@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMHY Easy Guide</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#181b24; --panel2:#1f2330; --line:#2a2f3e;
+    --text:#e8eaf0; --muted:#9aa1b2; --accent:#7c9cff; --accent2:#5eead4; --warn:#fbbf24;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f7fb; --panel:#ffffff; --panel2:#f0f2f8; --line:#dde1ea;
+      --text:#161a23; --muted:#5b6275; --accent:#3b5bdb; --accent2:#0f9d8a; --warn:#b45309; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+  header h1{margin:0 0 4px;font-size:1.9rem;letter-spacing:-.02em}
+  header p{margin:0;color:var(--muted)}
+  .ask{margin:22px 0 14px;display:flex;gap:8px}
+  .ask input{flex:1;font-size:1.1rem;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);outline:none}
+  .ask input:focus{border-color:var(--accent)}
+  .ask button{padding:0 18px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
+  .hint{color:var(--muted);font-size:.9rem;margin:-6px 0 18px}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:999px;cursor:pointer;font-size:.95rem}
+  .chip:hover,.chip.on{border-color:var(--accent);background:var(--panel2)}  .answer{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+  .answer h2{margin:0 0 6px;font-size:1.15rem}
+  .answer .go{display:inline-block;margin-top:10px;background:var(--accent2);color:#06201c;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:9px}
+  .cats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+  .cats .chip{font-size:.85rem;padding:6px 11px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column}
+  .card .cat{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .card h3{margin:3px 0 6px;font-size:1.05rem}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:.93rem;flex:1}
+  .card a.open{align-self:flex-start;text-decoration:none;font-weight:600;font-size:.92rem;padding:7px 11px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
+  .card a.open:hover{border-color:var(--accent)}
+  .back{background:none;border:0;color:var(--accent);cursor:pointer;font-size:.95rem;padding:0;margin-bottom:12px}
+  .tips{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .tips h2{margin:0 0 8px;font-size:1.05rem}
+  .tips ul{margin:0;padding-left:20px;color:var(--muted)}
+  .tips li{margin:4px 0}
+  .warn{color:var(--warn)}
+  .count{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+  footer{margin-top:28px;color:var(--muted);font-size:.85rem}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>FMHY Easy Guide</h1>
+    <p>Say what you want. You'll get just that part of <a href="https://fmhy.net/" target="_blank" rel="noopener">FMHY</a>, and nothing else.</p>
+  </header>
+
+  <form class="ask" id="askForm">
+    <input id="q" type="search" autocomplete="off" placeholder="e.g. “where can I watch live TV?” or “block ads on my phone”">
+    <button type="submit">Ask</button>
+  </form>
+  <div class="hint">Type a question or a few words. Or tap one of these:</div>
+
+  <div class="quick" id="quick"></div>
+
+  <div id="answer" class="answer hidden"></div>
+
+  <button class="back hidden" id="back">← Show everything</button>
+  <div class="cats" id="cats"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+
+  <div class="tips">
+    <h2>Before you click anything</h2>
+    <ul>
+      <li><strong>Install an adblocker first.</strong> Many sites listed on FMHY have aggressive ads and pop-ups. FMHY recommends uBlock Origin; see <a href="https://fmhy.net/privacy#adblocking" target="_blank" rel="noopener">Adblocking</a>.</li>
+      <li>On FMHY, entries marked with a <strong>star ⭐</strong> are the ones the editors recommend most. Start with those.</li>
+      <li class="warn">Never download “players”, “codecs” or extensions that a streaming site pushes on you. Close the tab instead.</li>
+      <li>New to all of this? Read the <a href="https://fmhy.net/beginners-guide" target="_blank" rel="noopener">Beginners Guide</a>.</li>
+      <li>Can't find it here? Use FMHY's own search (press <kbd>Ctrl</kbd>+<kbd>K</kbd> on fmhy.net) or the <a href="https://fmhy.net/other/FAQ" target="_blank" rel="noopener">FAQ</a>.</li>
+    </ul>
+  </div>
+
+  <footer>
+    This page only points you to the right section of fmhy.net; the links themselves live there and are kept up to date by FMHY. Respect copyright laws where you live.
+  </footer>
+</div>
+
+<script>
+const BASE = "https://fmhy.net";
+
+// [category, page path, anchor, title, plain-English description, extra keywords]
+const ENTRIES = [
+  // ---------- Watching ----------
+  ["Watch","/video","live-tv","Live TV","Watch regular TV channels live in your browser: news, entertainment, local channels.","tv channels cable channel live television news cnn fox bbc broadcast watch tv iptv free tv"],
+  ["Watch","/video","live-sports","Live Sports","Watch games as they happen: football, soccer, basketball, F1, fights and more.","sports game match football nfl soccer nba basketball f1 formula ufc boxing mma wrestling cricket hockey nhl baseball mlb tennis golf espn superbowl stream match live tonight today vs team playoffs league"],
+  ["Watch","/video","sports-replays","Sports Replays","Missed the game? Watch full replays and highlights afterward.","replay highlights missed game rewatch full match"],
+  ["Watch","/video","iptv-players","IPTV Players & Tools","Apps that play IPTV / M3U channel lists, plus tools for those lists.","iptv m3u playlist player tivimate vlc channel list"],
+  ["Watch","/video","streaming-sites","Movies & TV Shows","Free sites to stream movies and series in your browser. The main place to start.","movie movies film films show shows series episode season netflix hbo disney watch online stream free movies"],
+  ["Watch","/video","anime-streaming","Anime","Sites to watch anime, subbed and dubbed.","anime crunchyroll sub dub japanese one piece naruto"],
+  ["Watch","/video","cartoon-streaming","Cartoons","Sites focused on cartoons and kids' animation.","cartoon cartoons kids animation children"],
+  ["Watch","/video","drama-streaming","Asian Dramas","K-dramas, C-dramas and other Asian drama series.","kdrama k-drama korean chinese drama asian thai"],
+  ["Watch","/video","classics-public-domain","Classic & Public Domain Films","Old movies and public-domain films that are free and legal to watch.","old classic black and white vintage public domain legal"],
+  ["Watch","/video","streaming-apps","Streaming Apps","Apps for phones and tablets to watch movies and shows.","app apps android ios iphone ipad phone"],
+  ["Watch","/video","smart-tv","Smart TV / Firestick","What to install on a Smart TV, Android TV or Fire Stick.","firestick fire stick android tv smart tv roku television box shield"],
+  ["Watch","/video","download-sites","Download Movies & Shows","Sites to download movies and episodes instead of streaming them.","download movie offline save mkv mp4"],
+  ["Watch","/video","torrent-apps","Stremio & Torrent Streaming","Apps like Stremio that stream from torrents.","stremio nuvio torrent stream addon kodi"],
+  ["Watch","/educational","documentaries","Documentaries","Where to watch documentaries.","documentary documentaries docs nature history doc"],
+
+  // ---------- Listening ----------
+  ["Listen","/audio","audio-streaming","Music Streaming","Free ways to stream music, including Spotify alternatives.","music songs listen spotify apple music stream music free music"],
+  ["Listen","/audio","spotify-tools","Spotify Tools","Tools and tweaks for Spotify (e.g. playlists, ad-free tricks).","spotify playlist ads premium"],
+  ["Listen","/audio","youtube-music-tools","YouTube Music Tools","Better ways to use YouTube Music.","youtube music ytm"],
+  ["Listen","/audio","podcast-streaming","Podcasts","Podcast apps and sites.","podcast podcasts"],
+  ["Listen","/audio","internet-radio","Radio","Listen to radio stations from around the world.","radio station fm am stations"],
+  ["Listen","/audio","lofi-radio","Lofi / Study Music","Lofi and chill streams for studying or relaxing.","lofi lo-fi chill study focus relax ambient"],
+  ["Listen","/audio","audio-ripping","Download Music","Download songs and albums (MP3, FLAC).","download music mp3 flac album song offline rip"],
+  ["Listen","/audio","song-identification","Identify a Song","Figure out what song is playing (like Shazam).","what song shazam identify name of song recognize"],
+  ["Listen","/audio","lyric-sites","Lyrics","Sites for song lyrics.","lyrics words song lyrics"],
+  ["Listen","/audio","royalty-free-music","Royalty-Free Music","Music you can use in your own videos and projects.","royalty free no copyright background music youtube video creator"],
+  ["Listen","/reading","audiobooks","Audiobooks","Listen to audiobooks for free.","audiobook audiobooks audible listen book"],
+
+  // ---------- Reading ----------
+  ["Read","/reading","ebooks","Ebooks","Find and download books (EPUB, PDF).","book books ebook ebooks epub pdf kindle novel read library"],
+  ["Read","/reading","public-domain","Free Classic Books","Public-domain books that are free and legal.","classic public domain gutenberg old books"],
+  ["Read","/reading","manga","Manga","Read manga online.","manga manhwa manhua webtoon"],
+  ["Read","/reading","comics","Comics","Read comics online.","comic comics marvel dc graphic novel"],
+  ["Read","/reading","light-novels","Light Novels","Light novels and web novels.","light novel web novel ln"],
+  ["Read","/reading","magazines","Magazines","Read magazines.","magazine magazines"],
+  ["Read","/reading","newspapers","Newspapers & Paywalls","Read news articles and newspapers.","newspaper paywall article news"],
+  ["Read","/reading","textbooks","Textbooks","Find textbooks for school and college.","textbook textbooks school college university course book"],
+  ["Read","/reading","academic-papers","Academic Papers","Find research papers and journal articles.","paper papers research journal scihub science article study"],
+  ["Read","/reading","ebook-readers","Ebook Reader Apps","Apps to read ebooks on any device.","reader app epub reader kindle app"],
+
+  // ---------- Gaming ----------
+  ["Play","/gaming","download-games","Download PC Games","Where to download PC games, including repacks.","game games pc download repack steam play free games"],
+  ["Play","/gaming","browser-games","Browser Games","Games you can play right in your browser, no install.","browser games online games play now no download unblocked"],
+  ["Play","/gaming","unblocked-games","Unblocked Games","Browser games that work on school/work networks.","unblocked school chromebook"],
+  ["Play","/gaming","emulation-roms","Emulators & ROMs","Play old console games (Nintendo, PlayStation, etc.) on your computer.","emulator emulators rom roms nintendo switch ps2 ps1 gameboy retro snes n64 playstation console"],
+  ["Play","/gaming","abandonware-retro","Retro & Abandonware","Old classic PC games.","retro old games abandonware dos classic"],
+  ["Play","/misc","free-games","Free Game Giveaways","Track free games given away on Steam, Epic, etc.","free games giveaway epic steam freebies"],
+  ["Play","/gaming-tools","","Gaming Tools","Mods, launchers, game trackers and other gaming utilities.","mods mod launcher tools fps"],
+
+  // ---------- Download / Torrent ----------
+  ["Download","/downloading","software-sites","Software / Programs","Where to download software and apps for your computer.","software program programs app windows apps install"],
+  ["Download","/downloading","foss-sites","Free & Open-Source Software","Free, legal, open-source alternatives to paid programs.","open source foss free alternative legal"],
+  ["Download","/downloading","download-managers","Download Managers","Speed up and manage your downloads.","download manager idm speed"],
+  ["Download","/downloading","debrid-leeches","Debrid Services","Real-Debrid and similar services for faster downloads.","debrid real debrid alldebrid premium link"],
+  ["Download","/torrenting","","Torrenting","Torrent clients, torrent sites and how to torrent safely.","torrent torrents qbittorrent magnet seed peer bittorrent client"],
+  ["Download","/video-tools","","YouTube / Video Downloaders","Save videos from YouTube and other sites.","youtube download video downloader save video tiktok yt-dlp"],
+
+  // ---------- Privacy / Security ----------
+  ["Privacy","/privacy","adblocking","Ad Blockers","Block ads and pop-ups. Install this first!","ads adblock ad blocker popups pop ups ublock block ads"],
+  ["Privacy","/privacy","android-adblocking","Block Ads on Android","Ad blocking for Android phones.","android phone ads block mobile"],
+  ["Privacy","/privacy","ios-adblocking","Block Ads on iPhone","Ad blocking for iPhone and iPad.","iphone ipad ios ads block"],
+  ["Privacy","/privacy","dns-adblocking","Network-wide Ad Blocking (DNS)","Block ads for every device on your Wi-Fi.","dns pihole pi-hole router network adguard home"],
+  ["Privacy","/privacy","vpn","VPNs","VPNs to hide your IP and protect your connection.","vpn hide ip mullvad proton safe torrent anonymous"],
+  ["Privacy","/privacy","antivirus","Antivirus & Malware","Check for viruses and stay safe.","virus antivirus malware scan safe infected"],
+  ["Privacy","/privacy","online-scanners","Scan a File or Link","Check if a file or website is safe before opening it.","scan file virustotal safe link check"],
+  ["Privacy","/privacy","password-privacy-2fa","Passwords & 2FA","Password managers and two-factor authentication.","password manager bitwarden 2fa authenticator"],
+  ["Privacy","/privacy","browser-privacy","Private Browsers","Browsers and settings that protect your privacy.","browser firefox brave private"],
+  ["Privacy","/privacy","encrypted-messengers","Private Messaging","Encrypted chat apps.","messenger signal chat encrypted"],
+  ["Privacy","/privacy","email-privacy","Private / Temp Email","Private email providers and throwaway email addresses.","email temp mail disposable proton"],
+  ["Privacy","/privacy","search-engines","Private Search Engines","Search without being tracked.","search engine duckduckgo google alternative"],
+  ["Privacy","/privacy","proxy","Proxies & Unblocking","Get around blocked sites and censorship.","proxy blocked unblock censorship bypass"],
+
+  // ---------- AI ----------
+  ["AI","/ai","ai-chatbots","AI Chatbots","Free AI chat assistants.","ai chatbot chatgpt claude gemini chat gpt assistant"],
+  ["AI","/ai","image-generation","AI Image Generators","Make pictures with AI.","ai image picture art generate midjourney stable diffusion"],
+  ["AI","/ai","video-generation","AI Video Generators","Make videos with AI.","ai video generate"],
+  ["AI","/ai","text-to-speech","Text to Speech","Turn text into natural-sounding voice.","tts text to speech voice read aloud"],
+  ["AI","/ai","ai-coding-tools","AI Coding Tools","AI helpers for writing code.","code coding programming copilot"],
+
+  // ---------- Learning ----------
+  ["Learn","/educational","courses","Free Courses","Online courses on almost any subject.","course courses class learn udemy coursera"],
+  ["Learn","/educational","learning-sites","Learning Sites","General learning websites.","learn learning education study"],
+  ["Learn","/educational","science-math","Science & Math","Physics, math, chemistry, biology resources.","math science physics chemistry biology homework"],
+  ["Learn","/educational","history","History","History resources.","history war historical"],
+  ["Learn","/educational","skills-hobbies-diy","Skills, Hobbies & DIY","Learn practical skills and hobbies.","diy skills hobby hobbies how to"],
+
+  // ---------- Devices ----------
+  ["Devices","/mobile","android-apks","Android Apps (APKs)","Where to get Android apps and APK files.","apk android app apps download play store modded"],
+  ["Devices","/mobile","","Android & iOS (everything)","All phone and tablet resources.","phone mobile android ios iphone tablet"],
+  ["Devices","/linux-macos","","Linux & macOS","Resources for Linux and Mac users.","linux mac macos ubuntu debian apple"],
+  ["Devices","/system-tools","","Windows / System Tools","Tools to tweak and fix your computer.","windows system tools tweak fix pc optimize activate"],
+
+  // ---------- Tools ----------
+  ["Tools","/file-tools","","File Tools","Convert, compress, share and manage files.","file convert compress zip pdf share transfer"],
+  ["Tools","/image-tools","","Image Tools","Edit, resize and convert images.","image photo edit resize remove background picture"],
+  ["Tools","/internet-tools","","Internet Tools","Browser extensions, bookmarks and web utilities.","internet browser extension bookmarks web"],
+  ["Tools","/text-tools","","Text Tools","Notes, writing and text utilities.","text notes writing word"],
+  ["Tools","/social-media-tools","","Social Media Tools","Tools for YouTube, Reddit, Discord, TikTok and more.","social media reddit discord twitter instagram tiktok"],
+  ["Tools","/developer-tools","","Developer Tools","Tools for programmers.","developer code programming git"],
+  ["Tools","/storage","","Storage / More","Extra lists that didn't fit elsewhere.","storage more"],
+
+  // ---------- Everyday ----------
+  ["Everyday","/misc","free-stuff","Free Stuff","Freebies, giveaways and help programs.","free stuff freebies giveaway"],
+  ["Everyday","/misc","recipes","Recipes & Food","Recipes and cooking.","recipe recipes food cook cooking"],
+  ["Everyday","/misc","travel","Travel & Flights","Plan trips and find cheap flights.","travel flight flights trip vacation hotel"],
+  ["Everyday","/misc","maps","Maps & Weather","Maps, navigation and weather.","map maps weather navigation"],
+  ["Everyday","/misc","news","News","News sites and aggregators.","news headlines current events"],
+  ["Everyday","/misc","health","Health & Fitness","Health, exercise and wellbeing.","health fitness workout exercise gym"],
+  ["Everyday","/misc","career","Jobs & Career","Job search, resumes and careers.","job jobs career resume cv work hiring"],
+  ["Everyday","/non-english","","Non-English Content","Sites in other languages (Spanish, French, Hindi, etc.).","spanish french german hindi portuguese language foreign non english"],
+];
+
+const QUICK = [
+  ["📺 Live TV","live tv"],["⚽ Live Sports","live sports"],["🎬 Movies & Shows","movies"],
+  ["🍥 Anime","anime"],["🎵 Music","music"],["📚 Books","books"],
+  ["🎮 Games","games"],["🛡️ Block Ads","block ads"],["🔒 VPN","vpn"],["🤖 AI","ai chatbot"],
+];
+
+const STOP = new Set("i a an the to for of on in my me can where how do does is are want watch get find any some free best good site sites website websites please need with what way ways like show give that this and or use using".split(" "));
+
+const rows = ENTRIES.map(([cat,page,anchor,title,desc,kw])=>({
+  cat,page,anchor,title,desc,
+  url: BASE + page + (anchor ? "#" + anchor : ""),
+  hay: (title+" "+desc+" "+kw+" "+cat).toLowerCase(),
+  titleL: title.toLowerCase(),
+  kwL: kw.toLowerCase(),
+  id: (page+"-"+(anchor||"all")).replace(/[^a-z0-9-]/gi,"")
+}));
+
+const $ = s => document.querySelector(s);
+const grid=$("#grid"), cats=$("#cats"), count=$("#count"), ans=$("#answer"), back=$("#back"), q=$("#q");
+let activeCat = null;
+
+function score(r, query){
+  const qL = query.toLowerCase().trim();
+  if(!qL) return 0;
+  let s = 0;
+  if(r.titleL === qL) s += 50;
+  if(r.kwL.includes(qL)) s += 20;       // whole phrase match ("live tv", "block ads")
+  if(r.titleL.includes(qL)) s += 15;
+  const words = qL.replace(/[^a-z0-9\s-]/g," ").split(/\s+/).filter(w=>w && !STOP.has(w));
+  for(const w of words){
+    const re = new RegExp("\\b"+w.replace(/[-]/g,"\\-"));
+    if(re.test(r.titleL)) s += 6;
+    else if(re.test(r.hay)) s += 3;
+    else if(w.length>3 && r.hay.includes(w.slice(0,-1))) s += 1; // plurals etc.
+  }
+  return s;
+}
+
+function card(r){
+  return `<div class="card"><span class="cat">${r.cat}</span><h3>${r.title}</h3><p>${r.desc}</p>
+  <a class="open" href="${r.url}" target="_blank" rel="noopener">Open on FMHY →</a></div>`;
+}
+
+function render(list, label){
+  grid.innerHTML = list.map(card).join("");
+  count.textContent = label || "";
+}
+
+function showAll(){
+  activeCat=null; ans.classList.add("hidden"); back.classList.add("hidden");
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+  render(rows, `Showing all ${rows.length} topics. Pick a category or ask a question to narrow it down.`);
+  if(location.hash) history.replaceState(null,"",location.pathname);
+}
+
+function showCat(c){
+  activeCat=c; ans.classList.add("hidden"); back.classList.remove("hidden");
+  document.querySelectorAll("#cats .chip").forEach(b=>b.classList.toggle("on", b.dataset.c===c));
+  render(rows.filter(r=>r.cat===c), `${c}: ${rows.filter(r=>r.cat===c).length} topics`);
+}
+
+function ask(query, fromHash){
+  query = query.trim();
+  if(!query){ showAll(); return; }
+  const scored = rows.map(r=>({r,s:score(r,query)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  back.classList.remove("hidden");
+  document.querySelectorAll("#cats .chip").forEach(b=>b.classList.remove("on"));
+  if(!scored.length){
+    ans.innerHTML = `<h2>No exact match for “${esc(query)}”</h2>
+      <p>Try simpler words (like “movies”, “music”, “vpn”), browse the categories below, or search all of FMHY directly.</p>
+      <a class="go" href="https://fmhy.net/" target="_blank" rel="noopener">Search on fmhy.net (Ctrl+K) →</a>`;
+    ans.classList.remove("hidden");
+    render([], "");
+    return;
+  }
+  const best = scored[0].r;
+  // Only keep the strong matches so the page stays focused
+  const top = scored.filter(x=>x.s >= Math.max(3, scored[0].s*0.4)).slice(0,6).map(x=>x.r);
+  ans.innerHTML = `<h2>👉 ${best.title}</h2><p>${best.desc}</p>
+    <a class="go" href="${best.url}" target="_blank" rel="noopener">Take me there →</a>`;
+  ans.classList.remove("hidden");
+  const others = top.filter(r=>r!==best);
+  render(others, others.length ? "You might also want:" : "");
+  if(!fromHash) history.replaceState(null,"","#"+encodeURIComponent(query));
+}
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+// Build UI
+$("#quick").innerHTML = QUICK.map(([l,v])=>`<button class="chip" data-q="${v}">${l}</button>`).join("");
+$("#quick").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(b){q.value=b.dataset.q; ask(b.dataset.q); window.scrollTo({top:0,behavior:"smooth"});}});
+const catNames=[...new Set(rows.map(r=>r.cat))];
+cats.innerHTML = catNames.map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join("");
+cats.addEventListener("click",e=>{const b=e.target.closest(".chip"); if(b){q.value=""; activeCat===b.dataset.c?showAll():showCat(b.dataset.c);}});
+$("#askForm").addEventListener("submit",e=>{e.preventDefault(); ask(q.value);});
+let t; q.addEventListener("input",()=>{clearTimeout(t); t=setTimeout(()=>{ q.value.trim().length>=2 ? ask(q.value) : (!q.value.trim() && showAll()); },250);});
+back.addEventListener("click",()=>{q.value=""; showAll();});
+
+// Allow links like "FMHY Easy Guide.html#live tv"
+const h = decodeURIComponent(location.hash.slice(1));
+if(h){ q.value=h; ask(h,true); } else showAll();
+</script>
+</body>
+</html>
